@@ -131,8 +131,10 @@ async function verify(browser,edition){
     assert.deepEqual(issues,[])
     await page.keyboard.press('p')
     await page.waitForFunction(()=>window.bigOne.sim.time>=.12)
-    const stats=await page.evaluate(()=>{
+    const stats=await page.evaluate(async()=>{
       const b=window.bigOne
+      // The impact takes decode in the background after the first frame.
+      await b.sound.wait?.()
       b.pause(true)
       b.look(0,0,1)
       const canvas=document.getElementById('game'),gl=canvas.getContext('webgl2')
