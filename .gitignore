@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.DS_Store
+qa/tmp/
+*.log
+*.part
+__pycache__/
+deliverables/
