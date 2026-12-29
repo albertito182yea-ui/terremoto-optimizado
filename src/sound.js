@@ -302,6 +302,8 @@ export function audioEngine(options={}){
    if(loaded&&show)live?.update(state)
   },reset(){live?.reset()},visibility(v){show=v;live?.visibility(v)},
   inspect(){return {state:ctx?.state||'waiting',samples:Object.keys(bank).length,pending,extra,errors,...live?.inspect()}},
+  // Resolves once every take is in the bank, for exports and the build check.
+  wait:()=>full,
   async bounce(seconds,clean=false){
    await full
    const ac=new OfflineAudioContext(2,Math.round(44100*seconds),44100)
